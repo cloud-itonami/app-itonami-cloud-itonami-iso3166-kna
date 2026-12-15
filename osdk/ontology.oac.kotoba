@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-iso3166-kna
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.knamarketentrycompliance.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-iso3166-kna")
+  (:iri-base "https://itonami.cloud/ns/kna-market-entry-compliance#")
+
+  (class :kna-market-entry-compliance/OperatorEntity
+    (:extends [:kotoba/Resource])
+    (:implements [:kna-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :kna-market-entry-compliance/entityId)
+    (:required [:kna-market-entry-compliance/entityId :kna-market-entry-compliance/legalName :kna-market-entry-compliance/iso3166Code :kna-market-entry-compliance/incorporationDate :kna-market-entry-compliance/isActive])
+    (:invariant "OperatorEntity.isActive == true AND OperatorEntity.iso3166Code == 'KNA' before ComplianceGovernor assignment")
+    (:meaning "Enforces that only operators with a valid ISO 3166 KNA incorporation and active good-standing status may be assigned a compliance governor."))
+
+  (class :kna-market-entry-compliance/ProcurementSolicitation
+    (:extends [:kotoba/Resource])
+    (:implements [:kna-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :kna-market-entry-compliance/solicitationId)
+    (:required [:kna-market-entry-compliance/solicitationId :kna-market-entry-compliance/title :kna-market-entry-compliance/issuingAuthority :kna-market-entry-compliance/publicationDate :kna-market-entry-compliance/closingDate :kna-market-entry-compliance/estimatedValue :kna-market-entry-compliance/entityId])
+    (:invariant "For all phases P where P.isBlocking == true: P.status == completed before any phase with sequenceOrder > P.sequenceOrder may transition")
+    (:meaning "Guarantees that no RegistrationPhase can be advanced to completed if any preceding blocking phase remains incomplete."))
+
+  (class :kna-market-entry-compliance/ComplianceObligation
+    (:extends [:kotoba/Resource])
+    (:implements [:kna-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :kna-market-entry-compliance/obligationId)
+    (:required [:kna-market-entry-compliance/obligationId :kna-market-entry-compliance/statutoryReference :kna-market-entry-compliance/description :kna-market-entry-compliance/severity :kna-market-entry-compliance/reviewFrequencyDays :kna-market-entry-compliance/governorId])
+    (:invariant "Count(ComplianceObligation -> StatuteRecord links) >= 1 AND StatuteRecord.isActive == true")
+    (:meaning "Ensures every ComplianceObligation is traceable to at least one active StatuteRecord, preventing orphaned or unsourced requirements."))
+
+  (class :kna-market-entry-compliance/RegistrationPhase
+    (:extends [:kotoba/Resource])
+    (:implements [:kna-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :kna-market-entry-compliance/phaseId)
+    (:required [:kna-market-entry-compliance/phaseId :kna-market-entry-compliance/phaseName :kna-market-entry-compliance/sequenceOrder :kna-market-entry-compliance/estimatedDurationDays :kna-market-entry-compliance/isBlocking :kna-market-entry-compliance/solicitationId])
+    (:invariant "ComplianceGovernor.consecutiveViolationCount >= ComplianceGovernor.escalationThreshold")
+    (:meaning "Triggers mandatory human review when consecutive compliance violations exceed the configured escalation threshold."))
+
+  (class :kna-market-entry-compliance/ComplianceGovernor
+    (:extends [:kotoba/Resource])
+    (:implements [:kna-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :kna-market-entry-compliance/governorId)
+    (:required [:kna-market-entry-compliance/governorId :kna-market-entry-compliance/governorVersion :kna-market-entry-compliance/lastAuditTimestamp :kna-market-entry-compliance/escalationThreshold :kna-market-entry-compliance/isAutonomous :kna-market-entry-compliance/entityId])
+    (:invariant "For all RegistrationPhase linked to ProcurementSolicitation: phase.status == completed")
+    (:meaning "Prevents an operator from submitting a bid on a ProcurementSolicitation unless all required RegistrationPhases are completed."))
+
+  (class :kna-market-entry-compliance/StatuteRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:kna-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :kna-market-entry-compliance/statuteId)
+    (:required [:kna-market-entry-compliance/statuteId :kna-market-entry-compliance/chapterNumber :kna-market-entry-compliance/chapterTitle :kna-market-entry-compliance/enactmentDate :kna-market-entry-compliance/isActive :kna-market-entry-compliance/obligationId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A parsed and indexed record of a Saint Kitts and Nevis statute or regulation, used as the authoritative source for compliance obligations."))
+
+  (relation :kna-market-entry-compliance/operatorEngagesGovernor
+    (:from :kna-market-entry-compliance/OperatorEntity)
+    (:to :kna-market-entry-compliance/ComplianceGovernor)
+    (:foreign-key :kna-market-entry-compliance/entityId))
+
+  (relation :kna-market-entry-compliance/governorMonitorsObligation
+    (:from :kna-market-entry-compliance/ComplianceGovernor)
+    (:to :kna-market-entry-compliance/ComplianceObligation)
+    (:foreign-key :kna-market-entry-compliance/governorId))
+
+  (relation :kna-market-entry-compliance/obligationDerivedFromStatute
+    (:from :kna-market-entry-compliance/ComplianceObligation)
+    (:to :kna-market-entry-compliance/StatuteRecord)
+    (:foreign-key :kna-market-entry-compliance/obligationId))
+
+  (relation :kna-market-entry-compliance/operatorPursuesSolicitation
+    (:from :kna-market-entry-compliance/OperatorEntity)
+    (:to :kna-market-entry-compliance/ProcurementSolicitation)
+    (:foreign-key :kna-market-entry-compliance/entityId))
+
+  (relation :kna-market-entry-compliance/solicitationRequiresPhase
+    (:from :kna-market-entry-compliance/ProcurementSolicitation)
+    (:to :kna-market-entry-compliance/RegistrationPhase)
+    (:foreign-key :kna-market-entry-compliance/solicitationId))
+
+  (action :kna-market-entry-compliance/register-operator-entity
+    (:target :kna-market-entry-compliance/OperatorEntity)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new incorporated operator record and initiates the compliance governor assignment for market-entry navigation."))
+
+  (action :kna-market-entry-compliance/advance-registration-phase
+    (:target :kna-market-entry-compliance/RegistrationPhase)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Transitions a registration phase from in-progress to completed, triggering validation of blocking dependencies and notifying the compliance governor."))
+
+  (action :kna-market-entry-compliance/flag-compliance-violation
+    (:target :kna-market-entry-compliance/ComplianceObligation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records a detected non-compliance event against an obligation, incrementing the governor's escalation counter and generating an audit-ledger entry."))
+
+  (action :kna-market-entry-compliance/publish-procurement-solicitation
+    (:target :kna-market-entry-compliance/ProcurementSolicitation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates and publishes a new government procurement opportunity, linking it to required registration phases and applicable compliance obligations."))
+
+  (action :kna-market-entry-compliance/run-governor-audit-cycle
+    (:target :kna-market-entry-compliance/ComplianceGovernor)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Executes a full automated audit of all monitored obligations and registration phases, updating the lastAuditTimestamp and flagging any new violations."))
+
+)
