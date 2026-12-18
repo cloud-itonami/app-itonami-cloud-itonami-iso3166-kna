@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { OperatorEntity } from './OperatorEntity.js';
-import type { RegistrationPhase } from './RegistrationPhase.js';
+import type { Iso3166KnaSchemeEntry } from './Iso3166KnaSchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,34 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ProcurementSolicitation {
+export namespace Iso3166KnaReceipt {
   export type PropertyKeys =
-    | 'closingDate'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
-    | 'estimatedValue'
     | 'executionMode'
     | 'governanceStatus'
-    | 'issuingAuthority'
-    | 'publicationDate'
-    | 'solicitationId'
-    | 'title'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly pursuingOperator: $SingleLinkAccessor<OperatorEntity>;
-    readonly requiredPhases: RegistrationPhase.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Iso3166KnaSchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ClosingDate'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly closingDate: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -59,18 +58,6 @@ export namespace ProcurementSolicitation {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EstimatedValue'
-     */
-    readonly estimatedValue: $PropType['double'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -83,27 +70,39 @@ export namespace ProcurementSolicitation {
     /**
      *   property status: active
      *
-     *   display name: 'IssuingAuthority'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly issuingAuthority: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PublicationDate'
+     *   display name: 'ReceiptId'
      */
-    readonly publicationDate: $PropType['timestamp'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'SolicitationId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly solicitationId: $PropType['string'];
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Title'
+     *   display name: 'RootCid'
      */
-    readonly title: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -116,38 +115,44 @@ export namespace ProcurementSolicitation {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ProcurementSolicitation, ProcurementSolicitation.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Iso3166KnaReceipt, Iso3166KnaReceipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ProcurementSolicitation.Props = keyof ProcurementSolicitation.Props,
-  > = $Osdk.Instance<ProcurementSolicitation, OPTIONS, K>;
+    K extends keyof Iso3166KnaReceipt.Props = keyof Iso3166KnaReceipt.Props,
+  > = $Osdk.Instance<Iso3166KnaReceipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ProcurementSolicitation.Props = keyof ProcurementSolicitation.Props,
+    K extends keyof Iso3166KnaReceipt.Props = keyof Iso3166KnaReceipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ProcurementSolicitation extends $ObjectTypeDefinition {
+export interface Iso3166KnaReceipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ProcurementSolicitation';
-  primaryKeyApiName: 'solicitationId';
+  apiName: 'Iso3166KnaReceipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ProcurementSolicitation.ObjectSet;
-    props: ProcurementSolicitation.Props;
-    linksType: ProcurementSolicitation.Links;
-    strictProps: ProcurementSolicitation.StrictProps;
-    requiredProps: 'solicitationId';
-    apiName: 'ProcurementSolicitation';
-    description: 'A government procurement opportunity published under the Procurement and Contract (Administration) Act, Cap. 23.36, for which an operator may seek to bid.';
-    displayName: 'Procurement Solicitation';
+    objectSet: Iso3166KnaReceipt.ObjectSet;
+    props: Iso3166KnaReceipt.Props;
+    linksType: Iso3166KnaReceipt.Links;
+    strictProps: Iso3166KnaReceipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Iso3166KnaReceipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISO3166-KNA.';
+    displayName: 'ISO3166-KNA Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,25 +160,24 @@ export interface ProcurementSolicitation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      pursuingOperator: $ObjectMetadata.Link<OperatorEntity, false>;
-      requiredPhases: $ObjectMetadata.Link<RegistrationPhase, true>;
+      schemeEntry: $ObjectMetadata.Link<Iso3166KnaSchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'solicitationId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ClosingDate'
+       *   display name: 'CanonicalTargetId'
        */
-      closingDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -189,18 +193,6 @@ export interface ProcurementSolicitation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EstimatedValue'
-       */
-      estimatedValue: $PropertyDef<'double', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -213,27 +205,39 @@ export interface ProcurementSolicitation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IssuingAuthority'
+       *   display name: 'OntologyVerificationState'
        */
-      issuingAuthority: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PublicationDate'
+       *   display name: 'ReceiptId'
        */
-      publicationDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SolicitationId'
+       *   display name: 'RepositoryAnchorId'
        */
-      solicitationId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Title'
+       *   display name: 'RootCid'
        */
-      title: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -246,22 +250,28 @@ export interface ProcurementSolicitation extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.ProcurementSolicitation';
+    rid: 'ri.Iso3166KnaReceipt';
     status: 'ACTIVE';
-    titleProperty: 'solicitationId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ProcurementSolicitation = {
+export const Iso3166KnaReceipt = {
   type: 'object',
-  apiName: 'ProcurementSolicitation',
+  apiName: 'Iso3166KnaReceipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'solicitationId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ProcurementSolicitation',
+    rid: 'ri.Iso3166KnaReceipt',
   },
-} satisfies ProcurementSolicitation & { internalDoNotUseMetadata: { rid: string } } as ProcurementSolicitation;
+} satisfies Iso3166KnaReceipt & { internalDoNotUseMetadata: { rid: string } } as Iso3166KnaReceipt;

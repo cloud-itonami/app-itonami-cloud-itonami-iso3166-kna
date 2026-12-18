@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ComplianceGovernor } from './ComplianceGovernor.js';
-import type { StatuteRecord } from './StatuteRecord.js';
+import type { Iso3166KnaConceptNode } from './Iso3166KnaConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,27 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ComplianceObligation {
+export namespace Iso3166KnaCrosswalkEdge {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
-    | 'description'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'governorId'
-    | 'obligationId'
-    | 'reviewFrequencyDays'
-    | 'severity'
-    | 'statutoryReference'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly monitoringGovernor: $SingleLinkAccessor<ComplianceGovernor>;
-    readonly sourceStatutes: StatuteRecord.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Iso3166KnaConceptNode>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -46,9 +58,9 @@ export namespace ComplianceObligation {
     /**
      *   property status: active
      *
-     *   display name: 'Description'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly description: $PropType['string'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -70,33 +82,33 @@ export namespace ComplianceObligation {
     /**
      *   property status: active
      *
-     *   display name: 'GovernorId'
+     *   display name: 'MappingRelation'
      */
-    readonly governorId: $PropType['string'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ObligationId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly obligationId: $PropType['string'];
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReviewFrequencyDays'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly reviewFrequencyDays: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Severity'
+     *   display name: 'TargetConceptCode'
      */
-    readonly severity: $PropType['string'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StatutoryReference'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly statutoryReference: $PropType['string'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -112,35 +124,35 @@ export namespace ComplianceObligation {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ComplianceObligation, ComplianceObligation.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Iso3166KnaCrosswalkEdge, Iso3166KnaCrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ComplianceObligation.Props = keyof ComplianceObligation.Props,
-  > = $Osdk.Instance<ComplianceObligation, OPTIONS, K>;
+    K extends keyof Iso3166KnaCrosswalkEdge.Props = keyof Iso3166KnaCrosswalkEdge.Props,
+  > = $Osdk.Instance<Iso3166KnaCrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ComplianceObligation.Props = keyof ComplianceObligation.Props,
+    K extends keyof Iso3166KnaCrosswalkEdge.Props = keyof Iso3166KnaCrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ComplianceObligation extends $ObjectTypeDefinition {
+export interface Iso3166KnaCrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ComplianceObligation';
-  primaryKeyApiName: 'obligationId';
+  apiName: 'Iso3166KnaCrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ComplianceObligation.ObjectSet;
-    props: ComplianceObligation.Props;
-    linksType: ComplianceObligation.Links;
-    strictProps: ComplianceObligation.StrictProps;
-    requiredProps: 'obligationId';
-    apiName: 'ComplianceObligation';
-    description: 'A specific regulatory or statutory requirement that an operator must satisfy to participate in procurement or maintain business registration in Saint Kitts and Nevis.';
-    displayName: 'Compliance Obligation';
+    objectSet: Iso3166KnaCrosswalkEdge.ObjectSet;
+    props: Iso3166KnaCrosswalkEdge.Props;
+    linksType: Iso3166KnaCrosswalkEdge.Links;
+    strictProps: Iso3166KnaCrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Iso3166KnaCrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISO3166-KNA concepts to external registries.';
+    displayName: 'ISO3166-KNA Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,19 +160,30 @@ export interface ComplianceObligation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      monitoringGovernor: $ObjectMetadata.Link<ComplianceGovernor, false>;
-      sourceStatutes: $ObjectMetadata.Link<StatuteRecord, true>;
+      sourceConcept: $ObjectMetadata.Link<Iso3166KnaConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'obligationId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -170,9 +193,9 @@ export interface ComplianceObligation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Description'
+       *   display name: 'CrosswalkEdgeId'
        */
-      description: $PropertyDef<'string', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -194,33 +217,33 @@ export interface ComplianceObligation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GovernorId'
+       *   display name: 'MappingRelation'
        */
-      governorId: $PropertyDef<'string', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ObligationId'
+       *   display name: 'OntologyVerificationState'
        */
-      obligationId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReviewFrequencyDays'
+       *   display name: 'RepositoryAnchorId'
        */
-      reviewFrequencyDays: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Severity'
+       *   display name: 'TargetConceptCode'
        */
-      severity: $PropertyDef<'string', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StatutoryReference'
+       *   display name: 'TargetSchemeCode'
        */
-      statutoryReference: $PropertyDef<'string', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -234,21 +257,21 @@ export interface ComplianceObligation extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.ComplianceObligation';
+    rid: 'ri.Iso3166KnaCrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'obligationId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ComplianceObligation = {
+export const Iso3166KnaCrosswalkEdge = {
   type: 'object',
-  apiName: 'ComplianceObligation',
+  apiName: 'Iso3166KnaCrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'obligationId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ComplianceObligation',
+    rid: 'ri.Iso3166KnaCrosswalkEdge',
   },
-} satisfies ComplianceObligation & { internalDoNotUseMetadata: { rid: string } } as ComplianceObligation;
+} satisfies Iso3166KnaCrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Iso3166KnaCrosswalkEdge;
